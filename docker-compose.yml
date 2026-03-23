@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  # O Porteiro (Proxy)
+  nginx-proxy:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx_netz
+    restart: always
+    ports:
+      - '80:80'
+      - '81:81'
+      - '443:443'
+    volumes:
+      - ./nginx/data:/data
+      - ./nginx/letsencrypt:/etc/letsencrypt
+    networks:
+      - netz-network
+
+  # O Cofre (Aplicação)
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: cofre_netz
+    restart: always
+    environment:
+      - WEBSOCKET_ENABLED=true
+    volumes:
+      - ./dados-cofre:/data
+    networks:
+      - netz-network
+
+  # A Torre de Comando (Monitoramento)
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: gestao_netz
+    restart: always
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # O "coração" do Docker
+      - ./portainer_data:/data # Onde ele salva as configs
+    networks:
+      - netz-network
+
+networks:
+  netz-network:
+    driver: bridge

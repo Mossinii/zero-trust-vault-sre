@@ -1,0 +1,12 @@
+# Dados sensíveis do Cofre e Nginx
+dados-cofre/
+nginx/
+portainer_data/
+
+# Chaves de Criptografia e Certificados
+*.key
+*.crt
+*.pem
+
+# Arquivos de sistema e ambiente
+.env
